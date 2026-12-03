@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16115E">
+  <title>NC Cricket Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">B</span><span>boundary<span class="brand-dot">.</span><small>TEAM ANALYTICS</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon"><img src="https://cdn-icons-png.flaticon.com/512/6186/6186476.png" alt="" aria-hidden="true" loading="lazy"></span>Overview</button>
+        <button class="nav-item" data-page="matches"><span class="nav-icon"><img src="https://cdn-icons-png.flaticon.com/512/10841/10841172.png" alt="" aria-hidden="true" loading="lazy"></span>Match centre</button>
+        <button class="nav-item" data-page="players"><span class="nav-icon"><img src="https://cdn-icons-png.flaticon.com/512/5140/5140431.png" alt="" aria-hidden="true" loading="lazy"></span>Players</button>
+        <button class="nav-item" data-page="leaderboards"><span class="nav-icon"><img src="https://cdn-icons-png.flaticon.com/512/1074/1074819.png" alt="" aria-hidden="true" loading="lazy"></span>Leaderboards</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card"><span class="storage-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M7 6.5c3.5 2 6.5 9 10 11M17 6.5c-3.5 2-6.5 9-10 11"/></svg></span><div><b>Public scorebook</b><small>Naupada Challengers ? live data</small></div><span class="status-dot"></span></div>
+        <button class="nav-item" id="settings-button"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.8 1.8 0 0 1-2.5 2.5 1.8 1.8 0 0 0-3 .9 1.8 1.8 0 0 1-3.6 0 1.8 1.8 0 0 0-3-.9A1.8 1.8 0 0 1 4.8 15a1.8 1.8 0 0 0-.9-3 1.8 1.8 0 0 1 0-3.6 1.8 1.8 0 0 0 .9-3A1.8 1.8 0 0 1 7.3 3a1.8 1.8 0 0 0 3-.9 1.8 1.8 0 0 1 3.6 0 1.8 1.8 0 0 0 3 .9A1.8 1.8 0 0 1 19.4 5a1.8 1.8 0 0 0 .9 3 1.8 1.8 0 0 1 0 3.6 1.8 1.8 0 0 0-.9 3z"/></svg></span>Setup guide</button>
+      </div>
+      <div class="user-chip"><div class="avatar">NC</div><div><b>Naupada Challengers</b><small>Team workspace · ID 3058764</small></div><span class="more">···</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumbs"><span>Workspace</span><i>/</i><b id="crumb">Overview</b></div><div class="top-actions"><span class="live-label"><span class="status-dot"></span> SEASON 2026</span><button class="icon-button" id="help-button" aria-label="Setup guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4.4 1.3c-.8 1-2.1 1.1-2.1 2.7M12 16.5v.1"/></svg></button><button class="primary-button" id="import-open"><span>＋</span> Import match</button></div></header>
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading"><div><p class="eyebrow">TEAM OVERVIEW <span class="eyebrow-line"></span></p><h1>Good cricket starts<br>with <em>good insight.</em></h1><p class="subhead">Your team’s story, told one innings at a time.</p></div><label class="date-control"><span>PERIOD</span><select id="date-filter"><option value="all">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select><span class="chevron">⌄</span></label></div>
+          <div class="stat-grid" id="team-stats"></div>
+          <div class="section-head"><div><p class="eyebrow">THE NUMBERS THAT MATTER</p><h2>Season leaders</h2></div><button class="text-button" data-goto="leaderboards">All leaderboards <span>↗</span></button></div>
+          <div class="leader-grid" id="leader-cards"></div>
+          <div class="section-head matches-head"><div><p class="eyebrow">LATEST FROM THE CREASE</p><h2>Recent matches</h2></div><button class="text-button" data-goto="matches">View all matches <span>↗</span></button></div>
+          <div class="panel recent-panel" id="recent-matches"></div>
+          <div class="bottom-grid"><div class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">TEAM MOMENTUM</p><h3>Runs by innings</h3></div><span class="chart-note">SCORE</span></div><div id="runs-chart" class="chart-area"></div></div><div class="panel insight-panel"><span class="insight-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M7 6.5c3.5 2 6.5 9 10 11M17 6.5c-3.5 2-6.5 9-10 11"/></svg></span><p class="eyebrow">THE BIG PICTURE</p><h3>Every match adds<br>to the <em>story.</em></h3><p>Bring your scorecards together to see what your team does best — and where the next breakthrough is waiting.</p><button class="secondary-button" id="insight-import">Add a match <span>→</span></button></div></div>
+        </section>
+
+        <section class="page" id="page-matches"><div class="page-heading compact"><div><p class="eyebrow">EVERY INNINGS, ACCOUNTED FOR</p><h1>Match <em>centre.</em></h1><p class="subhead">The complete story of every game.</p></div><button class="primary-button" id="import-open-2">＋ Import match</button></div><div class="filter-row"><label class="search-box">⌕ <input id="match-search" placeholder="Search opponent, ground or tournament"></label><span class="count-label" id="match-count"></span></div><div class="panel table-panel" id="matches-table"></div></section>
+
+        <section class="page" id="page-players"><div class="page-heading compact"><div><p class="eyebrow">THE PEOPLE BEHIND THE SCORE</p><h1>Meet the <em>squad.</em></h1><p class="subhead">Every player. Every contribution.</p></div></div><div class="filter-row"><label class="search-box">⌕ <input id="player-search" placeholder="Find a player"></label><span class="count-label" id="player-count"></span></div><div class="player-grid" id="player-grid"></div></section>
+
+        <section class="page" id="page-leaderboards"><div class="page-heading compact"><div><p class="eyebrow">RECORDS ARE MADE TO BE BROKEN</p><h1>The <em>leaderboard.</em></h1><p class="subhead">Naupada Challengers player numbers.</p></div><label class="date-control"><span>RANK BY</span><select id="leader-select"><option value="runs">Most runs</option><option value="wickets">Most wickets</option><option value="average">Batting average</option><option value="strikeRate">Strike rate</option><option value="sixes">Most sixes</option><option value="fours">Most fours</option><option value="catches">Most catches</option><option value="runOuts">Most run-outs</option><option value="stumpings">Most stumpings</option><option value="economy">Best bowling economy</option></select><span class="chevron">⌄</span></label></div><div class="leaderboard-filters"><label class="date-input"><span>START DATE</span><input type="date" id="leader-start"></label><label class="date-input"><span>END DATE</span><input type="date" id="leader-end"></label><button class="text-button" id="clear-leader-dates">Clear dates</button><span class="count-label" id="leaderboard-count"></span></div><p id="leaderboard-date-error" class="date-error" aria-live="polite"></p><div class="panel table-panel" id="leaderboard-table"></div></section>
+      </div>
+      <footer class="footer"><span>BOUNDARY <span class="brand-dot">●</span> BUILT FOR THE LOVE OF THE GAME</span>
+        <!-- <span id="footer-data">Local sample data · Import a match to get started</span></footer> -->
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="import-modal" aria-hidden="true"><section class="modal import-modal" role="dialog" aria-modal="true" aria-labelledby="import-title"><button class="close-button" data-close="import-modal" aria-label="Close">×</button><p class="eyebrow">GROW YOUR MATCH ARCHIVE</p><h2 id="import-title">Bring a match <em>home.</em></h2><p class="modal-copy">Paste a CricHeroes Match ID or full scorecard URL, or choose a scorecard JSON file.</p><div class="import-tabs"><button class="tab-button active" data-tab="id-tab">Match ID / URL</button><button class="tab-button" data-tab="file-tab">JSON file</button></div><div id="id-tab" class="tab-pane active"><label class="field-label" for="match-id-input">CRICHEROES MATCH ID OR SCORECARD URL</label><div class="input-row"><input id="match-id-input" placeholder="28560755 or cricheroes.com/scorecard/28560755/..."><button class="primary-button" id="fetch-match">Fetch match <span>→</span></button></div><p class="field-help">Paste the number from a scorecard URL or the entire CricHeroes scorecard link. With Apps Script connected, lookup runs through the Sheets bridge.</p></div><div id="file-tab" class="tab-pane"><label class="drop-zone" for="json-file"><span class="upload-icon">↑</span><b>Choose a scorecard JSON file</b><small>Use a CricHeroes API response saved as .json or .txt</small><input id="json-file" type="file" accept=".json,.txt,application/json,text/plain"></label></div><div id="import-feedback" class="feedback" aria-live="polite"></div><div id="import-preview"></div></section></div>
+
+  <div class="modal-backdrop" id="scorecard-modal" aria-hidden="true"><section class="modal scorecard-modal" role="dialog" aria-modal="true" aria-labelledby="scorecard-title"><button class="close-button" data-close="scorecard-modal" aria-label="Close">×</button><div id="scorecard-content"></div></section></div>
+  <div class="modal-backdrop" id="setup-modal" aria-hidden="true"><section class="modal setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title"><button class="close-button" data-close="setup-modal" aria-label="Close">×</button><p class="eyebrow">YOUR DATA, YOUR CALL</p><h2 id="setup-title">Connect your <em>scorebook.</em></h2><p class="modal-copy">Public match data loads automatically for every visitor. This setup panel is for the team admin, who saves the private write token in this browser only.</p><div class="setup-steps"><div><span>01</span><section><b>Create a spreadsheet</b><p>Create a blank Google Sheet. Add tabs named Matches, Players, Teams, Batting, Bowling and Fielding. The Apps Script below creates headers automatically.</p></section></div><div><span>02</span><section><b>Deploy the Apps Script</b><p>Open Extensions → Apps Script, paste the contents of <code>Code.gs</code>, set <code>SPREADSHEET_ID</code>, <code>IMPORT_TOKEN</code> and a valid <code>CRIC_HEROES_API_KEY</code> in Script Properties. The key in the supplied sample is rejected by CricHeroes. Run <code>authorizeExternalFetch</code> once to grant the external request scope, then deploy a new version.</p></section></div><div><span>03</span><section><b>Connect this app</b><p>The public Apps Script URL belongs in config.js so all visitors use the same read endpoint. Enter the admin import token below on your own device; viewers do not need a token.</p></section></div></div><label class="field-label" for="sheet-url">APPS SCRIPT WEB APP URL</label><div class="input-row"><input id="sheet-url" placeholder="https://script.google.com/macros/s/.../exec"><button class="primary-button" id="save-sheet-url">Save URL</button></div><label class="field-label" for="import-token" style="margin-top:12px">IMPORT TOKEN</label><input id="import-token" style="width:100%;border:1px solid var(--line);border-radius:7px;padding:0 11px;height:39px;font:11px 'DM Sans'" type="password" placeholder="The Script Properties token you set in Apps Script"><p class="field-help">Never paste Google account credentials or service account keys here. A shared token is suitable for a small private team, but members who can inspect browser storage can see it.</p><details class="details"><summary>How to configure the import token</summary><p>In Apps Script Project Settings → Script Properties, add <code>IMPORT_TOKEN</code> with a long random value. Paste that exact value above. The same token protects reads and writes from this app.</p></details></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
