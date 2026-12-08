@@ -93,3 +93,6 @@ body:not(.admin-mode) #import-open,body:not(.admin-mode) #import-open-2,body:not
 .nav-icon img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(0) saturate(100%) invert(17%) sepia(58%) saturate(1544%) hue-rotate(216deg) brightness(85%) contrast(104%)}
 .cricket-icon{object-fit:contain;filter:brightness(0) saturate(100%) invert(17%) sepia(58%) saturate(1544%) hue-rotate(216deg) brightness(85%) contrast(104%)}
 .icon-credit{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.brand-mark{position:relative;overflow:hidden;flex:none}
+.brand-mark img{position:static;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none;display:block;border-radius:inherit}
+.avatar img{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}
